@@ -1,0 +1,60 @@
+{
+  "age": 0,
+  "flag": true,
+  "items": [
+    {
+      "title": "Public humiliation in meeting",
+      "category": "moral",
+      "status": "urgent",
+      "weight": 4,
+      "days": 2,
+      "evidence": true,
+      "severity": 5
+    },
+    {
+      "title": "Impossible deadline as punishment",
+      "category": "moral",
+      "status": "pending",
+      "weight": 3,
+      "days": 8,
+      "evidence": true,
+      "severity": 4
+    },
+    {
+      "title": "Messages outside hours with threats",
+      "category": "digital",
+      "status": "progress",
+      "weight": 3,
+      "days": 5,
+      "evidence": true,
+      "severity": 4
+    },
+    {
+      "title": "Witness names recorded privately",
+      "category": "evidence",
+      "status": "done",
+      "weight": 2,
+      "days": 0,
+      "evidence": true,
+      "severity": 2
+    },
+    {
+      "title": "Internal channel protocol read",
+      "category": "reporting",
+      "status": "progress",
+      "weight": 2,
+      "days": 3,
+      "evidence": false,
+      "severity": 2
+    },
+    {
+      "title": "External support options listed",
+      "category": "reporting",
+      "status": "pending",
+      "weight": 2,
+      "days": 7,
+      "evidence": false,
+      "severity": 3
+    }
+  ]
+}
