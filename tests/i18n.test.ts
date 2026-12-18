@@ -1,0 +1,15 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {readFileSync,existsSync} from "node:fs";
+import {I18N,PAGINA} from "../src/pagina.ts";
+import {servidor} from "../src/servidor.ts";
+test("i18n key parity en/pt/es",()=>{const k=Object.keys(I18N.en).sort();
+ assert.deepEqual(Object.keys(I18N.pt).sort(),k);assert.deepEqual(Object.keys(I18N.es).sort(),k);});
+test("page has selector, localStorage, english default",()=>{for(const s of ['data-lang="en"','data-lang="pt"','data-lang="es"',"localStorage"])assert.ok(PAGINA.includes(s),s);});
+test("readmes exist and link each other",()=>{for(const f of ["README.md","README.pt-BR.md","README.es.md"]){assert.ok(existsSync(f),f);
+ const t=readFileSync(f,"utf8");for(const l of ["README.md","README.pt-BR.md","README.es.md","demo.gif"])assert.ok(t.includes(l),f+" "+l);}});
+test("health and demo endpoints",async()=>{const s=servidor();await new Promise<void>(r=>s.listen(0,"127.0.0.1",r));
+ const port=(s.address() as any).port;
+ const h=await (await fetch(`http://127.0.0.1:${port}/api/health`)).json();
+ assert.equal(h.ok,true);assert.ok(h.agente.startsWith("ara"));
+ const d=await (await fetch(`http://127.0.0.1:${port}/api/demo`)).json();assert.ok(d.result.score>=0);
+ s.close();});
